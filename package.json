@@ -1,0 +1,65 @@
+{
+  "name": "dsh-yolo-access",
+  "version": "0.1.0",
+  "description": "Yolo Mode for DeepSeek Harness: a danger-full-access + ask permission preset with its own composer icon, every approval/request auto-allowed by policy, and a JSONL audit log.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/kamasylvia/dsh-yolo-access.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kamasylvia/dsh-yolo-access/issues"
+  },
+  "homepage": "https://github.com/kamasylvia/dsh-yolo-access#readme",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "*"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check client.js && node --check index.js"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh-plugin",
+    "permission",
+    "approval",
+    "yolo"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-api-remotes"
+      ],
+      "external": [
+        "@deepseek-ai/dsh-client-ui-primitives/client"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Yolo Mode",
+    "description": "Adds a Yolo Mode permission preset (full-access sandbox with ask approvals) and takes over the composer permission selector with an icon on every preset row (a bolt for Yolo Mode) and a risk confirmation when switching to it. Every request that reaches approval is auto-allowed and appended to a JSONL audit log; denyAlways tool names are rejected. Disabling the plugin restores the built-in selector."
+  }
+}

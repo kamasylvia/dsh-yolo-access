@@ -1,0 +1,38 @@
+# dsh-yolo-access bundle patch.
+#
+# 1) 整段重述 `permission` 行的 config（loader 对带 id 的 patch 是整段替换、不深合并）：
+#    内置三条预设原样保留，新增 yolo-mode = danger-full-access 沙箱 + ask 审批。
+#    审批策略必须是 ask 而不是 never：policy=never 在 dispatch 之前就直接拒绝，
+#    审批请求根本到不了 approval/request 监听器，插件无从放行。
+#    defaultPreset: yolo-mode → 新会话默认进入 Yolo Mode。
+# 2) insert 宿主插件行：拦截 approval/request，自动放行并写审计日志。
+#
+# 合成顺序：bundle patches → profile 的 cordis.patch.yml → --patch overlays。
+# profile 里若仍手写着 `- id: permission` 段，会整段覆盖这里的配置（yolo-mode 消失），
+# 迁移时必须删掉 profile 那一段。
+- id: permission
+  name: '@deepseek-ai/dsh-permission-presets'
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+      yolo-mode:
+        sandbox: danger-full-access
+        approval: ask
+        name: Yolo Mode
+        description: 全权限沙箱；到达审批的请求由 dsh-yolo-access 自动放行并写入审计日志。
+    defaultPreset: yolo-mode
+- insert:
+    - id: dsh-yolo-access
+      name: dsh-yolo-access
+      # 可选配置（profile patch 覆盖）：
+      #   enabled:    true   总开关；false 时全部转人工
+      #   denyAlways: []     工具名黑名单，命中直接 rejected（黑名单优先于放行）
+      #   logPath:    ~/.dsh/yolo-access.log   JSONL 审计日志路径

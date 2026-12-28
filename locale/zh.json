@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Yolo Mode",
+    "description": "新增 Yolo Mode 权限预设（全权限沙箱 + ask 审批），接管 composer 的权限选择器：五个预设每行都有图标（Yolo Mode 为闪电），切到危险预设先弹风险确认。所有到达审批的请求自动放行并追加到 JSONL 审计日志，denyAlways 黑名单直接拒绝；禁用插件即恢复内置选择器。"
+  }
+}
