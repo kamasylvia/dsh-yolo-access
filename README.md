@@ -27,7 +27,7 @@ shadow 是双刃剑：
 
 ### 方式一：npm（推荐）
 
-npm 包名 `dsh-yolo-access`，首个版本 0.1.0 **正在发布**（账号 2FA 为 passkey，发布流程见仓库 ledger issue #1；https://www.npmjs.com/package/dsh-yolo-access 页面出现即表示已上架）。有 `plugin_manager` 工具的会话：
+npm 包名 `dsh-yolo-access`（已发布：https://www.npmjs.com/package/dsh-yolo-access）。发布走 GitHub Actions trusted publishing（OIDC，无 token，provenance 自动附带）：`.github/workflows/publish.yml` 在 `v*` tag 上发布，tag 必须等于 `package.json` 的版本。有 `plugin_manager` 工具的会话：
 
 ```
 plugin_manager action=install_bundle target=dsh-yolo-access

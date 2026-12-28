@@ -1,6 +1,6 @@
 {
   "name": "dsh-yolo-access",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Yolo Mode for DeepSeek Harness: a danger-full-access + ask permission preset with its own composer icon, every approval/request auto-allowed by policy, and a JSONL audit log.",
   "type": "module",
   "license": "MIT",
