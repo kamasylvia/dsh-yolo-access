@@ -25,11 +25,21 @@ shadow 是双刃剑：
 
 ## 安装
 
-### 方式一：Plugins → Add plugin（本地目录）
+### 方式一：npm（推荐）
 
-DSH 桌面端 **Plugins** → **Add plugin**，选择本仓库目录 `/Volumes/UNITEK/Documents/Development/dsh-yolo-access`。本地目录安装是链接而非拷贝，改了源码后在该插件行上重新启用一次即重载（HMR 下客户端文件变更直接推到已打开页面）。
+已发布到 npm：`dsh-yolo-access@0.1.0`（https://www.npmjs.com/package/dsh-yolo-access）。有 `plugin_manager` 工具的会话：
 
-### 方式二：有 `plugin_manager` 工具的会话
+```
+plugin_manager action=install_bundle target=dsh-yolo-access
+```
+
+或在 **Plugins → Add plugin** 里填 `dsh-yolo-access`。npm 安装是预构建包，跳过 `allowBuilds` 授权；升级时 `updateBundle` 走到新版。
+
+### 方式二：Plugins → Add plugin（本地目录）
+
+DSH 桌面端 **Plugins** → **Add plugin**，选择本仓库目录（如 `/Volumes/UNITEK/Documents/Development/dsh-yolo-access`）。本地目录安装是链接而非拷贝，改了源码后在该插件行上重新启用一次即重载（HMR 下客户端文件变更直接推到已打开页面）。
+
+### 方式三：有 `plugin_manager` 工具的会话直接装本地目录
 
 ```
 plugin_manager action=install_bundle target=/Volumes/UNITEK/Documents/Development/dsh-yolo-access
